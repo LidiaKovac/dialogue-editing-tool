@@ -38,3 +38,16 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Project Guides
 
 - [Google Ads on Blog Pages Only](./BLOG_GOOGLE_ADS_GUIDE.md)
+
+## Analytics configuration
+
+Optional analytics are consent-gated. Set these public environment variables in the
+deployment environment to enable the corresponding provider:
+
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: Google Analytics 4 measurement ID (for example,
+  `G-XXXXXXXXXX`).
+- `NEXT_PUBLIC_CONTENTSQUARE_TAG_ID`: Contentsquare tag ID.
+
+Neither script is loaded before the visitor accepts optional analytics cookies.
+Keep analytics configuration free of personal data and review provider settings,
+retention, subprocessors, and transfer safeguards before production use.

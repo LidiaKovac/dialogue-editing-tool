@@ -39,46 +39,77 @@ const contentsquareCookies = [
   ["_cs_debug", "Session length", "Enables debugging behavior for inspection."],
 ]
 
+const googleAnalyticsCookies = [
+  ["_ga", "2 years", "Distinguishes users for Google Analytics measurement."],
+  ["_ga_*", "2 years", "Persists the Google Analytics session and measurement state."],
+  ["_gid", "24 hours", "Distinguishes users for Google Analytics measurement."],
+  ["_gat", "1 minute", "Limits the rate of requests to Google Analytics."],
+]
+
 export default function CookiePolicyPage() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-24 md:px-8">
       <header className="mb-10 space-y-4">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-black/70">
-          Updated for the 2026 Contentsquare rollout
+          Last updated: 25 November 2026
         </p>
         <h1 className="text-4xl font-black uppercase tracking-tight md:text-6xl">
           Cookie Policy
         </h1>
         <p className="max-w-3xl text-base leading-7 text-black/75">
-          This page explains how The Dialogue Thing uses its own consent banner and
-          how Contentsquare cookies are handled. The Contentsquare tag is not loaded
-          until a visitor has accepted analytics cookies.
+          This page explains how The Dialogue Thing uses essential storage for the
+          consent preference and optional analytics technologies from Contentsquare
+          and Google Analytics. Optional technologies are not loaded until you give
+          consent.
         </p>
       </header>
 
       <section className="mb-10 space-y-4">
         <h2 className="text-2xl font-bold uppercase">Consent flow</h2>
         <p className="leading-7 text-black/75">
-          Before consent, the site should only use essential browser storage needed
-          for the consent banner itself. The banner keeps Contentsquare opted out
-          by default until a visitor accepts analytics cookies. After consent is
-          granted, the Contentsquare tag can be loaded and its cookies may be
-          created.
+          Before consent, the site uses only the local-storage preference needed to
+          remember your choice. The banner keeps both analytics providers blocked by
+          default. Accepting enables both providers; rejecting leaves both disabled.
         </p>
         <p className="leading-7 text-black/75">
-          If consent is refused, The Dialogue Thing keeps Contentsquare disabled and
-          does not load the tracking script. Contentsquare&apos;s documented opt-out
-          command is available for users who withdraw consent after the tag has been
-          enabled.
+          If consent is refused, neither analytics script is loaded. You can reopen
+          Cookie settings at any time using the button in the lower-left corner or
+          the link in the footer. Withdrawing consent stops future analytics and
+          removes the known analytics cookies from this browser.
         </p>
+      </section>
+
+      <section className="mb-10 space-y-4">
+        <h2 className="text-2xl font-bold uppercase">Google Analytics cookies</h2>
+        <p className="leading-7 text-black/75">
+          Google Analytics 4 is used only for aggregated website measurement after
+          optional analytics consent. Advertising storage, Google signals, ad
+          personalisation, and ad user data are disabled.
+        </p>
+        <div className="overflow-x-auto border-2 border-black">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-black text-white">
+              <tr><th className="px-4 py-3">Cookie</th><th className="px-4 py-3">Lifetime</th><th className="px-4 py-3">Purpose</th></tr>
+            </thead>
+            <tbody>
+              {googleAnalyticsCookies.map(([name, lifetime, purpose]) => (
+                <tr key={name} className="border-t border-black/20 odd:bg-white even:bg-[#f8f3eb]">
+                  <td className="px-4 py-3 font-semibold">{name}</td>
+                  <td className="px-4 py-3">{lifetime}</td>
+                  <td className="px-4 py-3 leading-6">{purpose}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="mb-10 space-y-4">
         <h2 className="text-2xl font-bold uppercase">Contentsquare cookies</h2>
         <p className="leading-7 text-black/75">
-          The list below reflects Contentsquare&apos;s public 2026 cookie
-          documentation. No other analytics or replay integrations are connected on
-          this site.
+          The list below reflects the cookies configured for the current site.
+          Contentsquare may update its cookie names or lifetimes; its current vendor
+          documentation is authoritative for cookies it sets.
         </p>
 
         <div className="overflow-x-auto border-2 border-black">
@@ -106,7 +137,7 @@ export default function CookiePolicyPage() {
         </div>
       </section>
 
-      <section className="space-y-4">
+      <section id="manage-preferences" className="space-y-4">
         <h2 className="text-2xl font-bold uppercase">Managing preferences</h2>
         <p className="leading-7 text-black/75">
           Visitors can reject analytics in the banner, and the Contentsquare opt-out

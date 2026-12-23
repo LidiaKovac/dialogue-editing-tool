@@ -38,6 +38,9 @@ export const Footer = () => {
             <Link href="/privacy-policy">Privacy Policy</Link>
           </li>
           <li>
+            <Link href="/cookie-policy#manage-preferences">Cookie settings</Link>
+          </li>
+          <li>
             <Link target="_blank" href="https://lidiakovac.it">
               Developed with 💖 by Lidia Kovac
             </Link>
